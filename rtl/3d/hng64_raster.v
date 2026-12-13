@@ -1,6 +1,6 @@
 // Generator : SpinalHDL v1.13.0    git head : d9d72474863badf47d8585d187f3e04ae4749c59
 // Component : hng64_raster
-// Git hash  : 5367caf80014a991a73333aabb0091fdd9f1c0b9
+// Git hash  : 7d34173863ce735bf3cdb4cd262152a8661619ee
 
 `timescale 1ns/1ps
 
@@ -10249,7 +10249,6 @@ module hng64_raster_SpanWalker (
   localparam hng64_raster_W_EmitSpan = 3'd6;
   localparam hng64_raster_W_AdvanceRow = 3'd7;
 
-  wire       [12:0]   _zz_io_i_ready;
   wire       [8:0]    _zz_io_o_payload_x0;
   wire       [8:0]    _zz_io_o_payload_x1;
   wire       [8:0]    _zz_io_o_payload_y;
@@ -10317,6 +10316,8 @@ module hng64_raster_SpanWalker (
   wire       [50:0]   _zz_probe_e_1_3;
   wire       [50:0]   _zz_probe_e_2_2;
   wire       [50:0]   _zz_probe_e_2_3;
+  wire       [12:0]   _zz_lastRowReached;
+  wire       [12:0]   _zz_lastRowReached_1;
   wire       [50:0]   _zz_probe_e_0_4;
   wire       [50:0]   _zz_probe_e_0_5;
   wire       [50:0]   _zz_probe_e_1_4;
@@ -10428,7 +10429,7 @@ module hng64_raster_SpanWalker (
   wire       [50:0]   _zz_ahead_3_2_4;
   wire       [50:0]   _zz_ahead_3_2_5;
   wire       [50:0]   _zz_ahead_3_2_6;
-  wire       [12:0]   _zz_when_SpanWalker_l280;
+  wire       [12:0]   _zz_lastRowReached_2;
   wire       [12:0]   _zz__zz_rowGuess_x;
   wire       [12:0]   _zz__zz_rowGuess_y;
   wire       [12:0]   _zz__zz_rowGuess_y_1;
@@ -10506,6 +10507,7 @@ module hng64_raster_SpanWalker (
   reg        [13:0]   bE;
   reg        [12:0]   visibleEnd;
   reg        [12:0]   lastRow;
+  reg                 lastRowReached;
   wire                emitVisibleX;
   wire                emitVisibleY;
   wire                emitVisible;
@@ -10533,7 +10535,7 @@ module hng64_raster_SpanWalker (
   reg        [50:0]   aKn_3_0;
   reg        [50:0]   aKn_3_1;
   reg        [50:0]   aKn_3_2;
-  wire                when_SpanWalker_l123;
+  wire                when_SpanWalker_l129;
   wire       [50:0]   _zz_aK_0_0;
   wire       [50:0]   _zz_aK_0_1;
   wire       [50:0]   _zz_aK_0_2;
@@ -10549,26 +10551,26 @@ module hng64_raster_SpanWalker (
   wire       [50:0]   _zz_aK_3_0;
   wire       [50:0]   _zz_aK_3_1;
   wire       [50:0]   _zz_aK_3_2;
-  wire                when_SpanWalker_l145;
+  wire                when_SpanWalker_l151;
   wire       [13:0]   _zz_pS;
   wire       [13:0]   _zz_pE;
-  wire                when_SpanWalker_l149;
-  wire                when_SpanWalker_l157;
-  wire                when_SpanWalker_l158;
-  wire                when_SpanWalker_l159;
+  wire                when_SpanWalker_l155;
   wire                when_SpanWalker_l163;
-  wire                when_SpanWalker_l113;
-  wire                when_SpanWalker_l180;
-  wire                when_SpanWalker_l189;
-  wire                when_SpanWalker_l190;
-  wire                when_SpanWalker_l194;
-  wire                when_SpanWalker_l205;
-  wire                when_SpanWalker_l206;
-  wire                when_SpanWalker_l207;
-  wire                when_SpanWalker_l113_1;
-  wire                when_SpanWalker_l221;
-  wire                when_SpanWalker_l222;
-  wire                when_SpanWalker_l223;
+  wire                when_SpanWalker_l164;
+  wire                when_SpanWalker_l165;
+  wire                when_SpanWalker_l169;
+  wire                when_SpanWalker_l119;
+  wire                when_SpanWalker_l186;
+  wire                when_SpanWalker_l195;
+  wire                when_SpanWalker_l196;
+  wire                when_SpanWalker_l200;
+  wire                when_SpanWalker_l211;
+  wire                when_SpanWalker_l212;
+  wire                when_SpanWalker_l213;
+  wire                when_SpanWalker_l119_1;
+  wire                when_SpanWalker_l227;
+  wire                when_SpanWalker_l228;
+  wire                when_SpanWalker_l229;
   wire                _zz_runR;
   wire                _zz_runR_1;
   wire                _zz_runR_2;
@@ -10601,21 +10603,21 @@ module hng64_raster_SpanWalker (
   reg                 here;
   wire                jump;
   wire                remake;
-  wire                when_SpanWalker_l270;
-  wire                when_SpanWalker_l270_1;
-  wire                when_SpanWalker_l270_2;
-  wire                when_SpanWalker_l270_3;
-  wire                when_SpanWalker_l270_4;
-  wire                when_SpanWalker_l270_5;
-  wire                when_SpanWalker_l270_6;
-  wire                when_SpanWalker_l270_7;
-  wire                when_SpanWalker_l270_8;
-  wire                when_SpanWalker_l270_9;
-  wire                when_SpanWalker_l270_10;
-  wire                when_SpanWalker_l270_11;
-  wire                when_SpanWalker_l274;
-  wire                when_SpanWalker_l279;
+  wire                when_SpanWalker_l276;
+  wire                when_SpanWalker_l276_1;
+  wire                when_SpanWalker_l276_2;
+  wire                when_SpanWalker_l276_3;
+  wire                when_SpanWalker_l276_4;
+  wire                when_SpanWalker_l276_5;
+  wire                when_SpanWalker_l276_6;
+  wire                when_SpanWalker_l276_7;
+  wire                when_SpanWalker_l276_8;
+  wire                when_SpanWalker_l276_9;
+  wire                when_SpanWalker_l276_10;
+  wire                when_SpanWalker_l276_11;
   wire                when_SpanWalker_l280;
+  wire                when_SpanWalker_l285;
+  wire                when_SpanWalker_l286;
   wire       [12:0]   _zz_rowGuess_x;
   wire       [12:0]   _zz_rowGuess_y;
   wire       [50:0]   _zz_rowGuess_e_0;
@@ -10630,7 +10632,6 @@ module hng64_raster_SpanWalker (
   `endif
 
 
-  assign _zz_io_i_ready = ($signed(nextRowBase_y) + $signed(13'h0001));
   assign _zz_io_o_payload_x0 = leftEdge_x[8:0];
   assign _zz_io_o_payload_x1 = emitRight[8:0];
   assign _zz_io_o_payload_y = leftEdge_y[8:0];
@@ -10698,6 +10699,8 @@ module hng64_raster_SpanWalker (
   assign _zz_probe_e_1_3 = {{26{io_i_payload_a_1[24]}}, io_i_payload_a_1};
   assign _zz_probe_e_2_2 = (_zz_probe_e_2_3 <<< 12);
   assign _zz_probe_e_2_3 = {{26{io_i_payload_a_2[24]}}, io_i_payload_a_2};
+  assign _zz_lastRowReached = ($signed(rowGuess_y) + $signed(13'h0001));
+  assign _zz_lastRowReached_1 = ($signed(bookmark_y) + $signed(13'h0001));
   assign _zz_probe_e_0_4 = (_zz_probe_e_0_5 <<< 12);
   assign _zz_probe_e_0_5 = {{26{io_i_payload_a_0[24]}}, io_i_payload_a_0};
   assign _zz_probe_e_1_4 = (_zz_probe_e_1_5 <<< 12);
@@ -10809,7 +10812,7 @@ module hng64_raster_SpanWalker (
   assign _zz_ahead_3_2_4 = (stepped ? _zz_ahead_3_2_5 : _zz_ahead_3_2_6);
   assign _zz_ahead_3_2_5 = (goRight ? aK_0_2 : aKn_0_2);
   assign _zz_ahead_3_2_6 = (goRight ? aK_3_2 : aKn_3_2);
-  assign _zz_when_SpanWalker_l280 = ($signed(nextRowBase_y) + $signed(13'h0001));
+  assign _zz_lastRowReached_2 = ($signed(leftEdge_y) + $signed(13'h0001));
   assign _zz__zz_rowGuess_x = ($signed(nextRowBase_x) - $signed(13'h0001));
   assign _zz__zz_rowGuess_y = ($signed(nextRowBase_y) + $signed(13'h0001));
   assign _zz__zz_rowGuess_y_1 = ($signed(nextRowBase_y) + $signed(13'h0001));
@@ -10861,16 +10864,16 @@ module hng64_raster_SpanWalker (
   assign io_busy = (state != hng64_raster_W_Idle);
   always @(*) begin
     stepped = 1'b0;
-    if(when_SpanWalker_l157) begin
-      if(when_SpanWalker_l158) begin
-        if(!when_SpanWalker_l163) begin
+    if(when_SpanWalker_l163) begin
+      if(when_SpanWalker_l164) begin
+        if(!when_SpanWalker_l169) begin
           if(aReady) begin
             stepped = 1'b1;
           end
         end
       end else begin
         if(!recoverFoundInside) begin
-          if(!when_SpanWalker_l180) begin
+          if(!when_SpanWalker_l186) begin
             if(aReady) begin
               stepped = 1'b1;
             end
@@ -10878,27 +10881,27 @@ module hng64_raster_SpanWalker (
         end
       end
     end
-    if(when_SpanWalker_l189) begin
-      if(!when_SpanWalker_l190) begin
-        if(!when_SpanWalker_l194) begin
+    if(when_SpanWalker_l195) begin
+      if(!when_SpanWalker_l196) begin
+        if(!when_SpanWalker_l200) begin
           if(aReady) begin
             stepped = 1'b1;
           end
         end
       end
     end
-    if(when_SpanWalker_l205) begin
-      if(when_SpanWalker_l206) begin
-        if(!when_SpanWalker_l207) begin
+    if(when_SpanWalker_l211) begin
+      if(when_SpanWalker_l212) begin
+        if(!when_SpanWalker_l213) begin
           if(aReady) begin
             stepped = 1'b1;
           end
         end
       end
     end
-    if(when_SpanWalker_l221) begin
-      if(when_SpanWalker_l222) begin
-        if(!when_SpanWalker_l223) begin
+    if(when_SpanWalker_l227) begin
+      if(when_SpanWalker_l228) begin
+        if(!when_SpanWalker_l229) begin
           if(aReady) begin
             stepped = 1'b1;
           end
@@ -10909,12 +10912,12 @@ module hng64_raster_SpanWalker (
 
   always @(*) begin
     moved = 1'b0;
-    if(when_SpanWalker_l123) begin
+    if(when_SpanWalker_l129) begin
       moved = 1'b1;
     end
-    if(when_SpanWalker_l157) begin
-      if(when_SpanWalker_l158) begin
-        if(when_SpanWalker_l163) begin
+    if(when_SpanWalker_l163) begin
+      if(when_SpanWalker_l164) begin
+        if(when_SpanWalker_l169) begin
           if(recoverFoundInside) begin
             moved = 1'b1;
           end
@@ -10923,23 +10926,23 @@ module hng64_raster_SpanWalker (
         if(recoverFoundInside) begin
           moved = 1'b1;
         end else begin
-          if(when_SpanWalker_l180) begin
+          if(when_SpanWalker_l186) begin
             moved = 1'b1;
           end
         end
       end
     end
-    if(when_SpanWalker_l205) begin
-      if(when_SpanWalker_l206) begin
-        if(when_SpanWalker_l207) begin
+    if(when_SpanWalker_l211) begin
+      if(when_SpanWalker_l212) begin
+        if(when_SpanWalker_l213) begin
           moved = 1'b1;
         end
       end else begin
         moved = 1'b1;
       end
     end
-    if(when_SpanWalker_l279) begin
-      if(!when_SpanWalker_l280) begin
+    if(when_SpanWalker_l285) begin
+      if(!when_SpanWalker_l286) begin
         moved = 1'b1;
       end
     end
@@ -10947,7 +10950,7 @@ module hng64_raster_SpanWalker (
 
   assign goRight = ((state == hng64_raster_W_SearchRightToEnter) || (state == hng64_raster_W_SearchRightToExit));
   assign aReady = (aValid && (aRight == goRight));
-  assign io_i_ready = (((state == hng64_raster_W_AdvanceRow) && ($signed(lastRow) <= $signed(_zz_io_i_ready))) && io_drained);
+  assign io_i_ready = (((state == hng64_raster_W_AdvanceRow) && lastRowReached) && io_drained);
   assign emitVisibleX = ((($signed(leftEdge_x) <= $signed(emitRight)) && ($signed(13'h0) <= $signed(emitRight))) && ($signed(leftEdge_x) < $signed(13'h0201)));
   assign emitVisibleY = (($signed(13'h0) <= $signed(leftEdge_y)) && ($signed(leftEdge_y) < $signed(13'h0200)));
   assign emitVisible = (emitVisibleX && emitVisibleY);
@@ -10955,7 +10958,7 @@ module hng64_raster_SpanWalker (
   assign io_o_payload_x0 = _zz_io_o_payload_x0;
   assign io_o_payload_x1 = _zz_io_o_payload_x1;
   assign io_o_payload_y = _zz_io_o_payload_y;
-  assign when_SpanWalker_l123 = ((state == hng64_raster_W_Idle) && io_i_valid);
+  assign when_SpanWalker_l129 = ((state == hng64_raster_W_Idle) && io_i_valid);
   assign _zz_aK_0_0 = (_zz__zz_aK_0_0 <<< 0);
   assign _zz_aK_0_1 = (_zz__zz_aK_0_1 <<< 0);
   assign _zz_aK_0_2 = (_zz__zz_aK_0_2 <<< 0);
@@ -10971,26 +10974,26 @@ module hng64_raster_SpanWalker (
   assign _zz_aK_3_0 = (_zz__zz_aK_3_0 <<< 2);
   assign _zz_aK_3_1 = (_zz__zz_aK_3_1 <<< 2);
   assign _zz_aK_3_2 = (_zz__zz_aK_3_2 <<< 2);
-  assign when_SpanWalker_l145 = (state == hng64_raster_W_Decide);
+  assign when_SpanWalker_l151 = (state == hng64_raster_W_Decide);
   assign _zz_pS = ($signed(_zz__zz_pS) - $signed(_zz__zz_pS_1));
   assign _zz_pE = ($signed(_zz__zz_pE) - $signed(_zz__zz_pE_1));
-  assign when_SpanWalker_l149 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
-  assign when_SpanWalker_l157 = (state == hng64_raster_W_RecoverLeft);
-  assign when_SpanWalker_l158 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
-  assign when_SpanWalker_l159 = (! recoverFoundInside);
-  assign when_SpanWalker_l163 = ($signed(pS) <= $signed(14'h0));
-  assign when_SpanWalker_l113 = ($signed(pS) < $signed(14'h0));
-  assign when_SpanWalker_l180 = ($signed(pS) <= $signed(14'h0));
-  assign when_SpanWalker_l189 = (state == hng64_raster_W_SearchRightToEnter);
-  assign when_SpanWalker_l190 = (((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2))) && ($signed(14'h0) <= $signed(pS)));
-  assign when_SpanWalker_l194 = ($signed(14'h0) <= $signed(pE));
-  assign when_SpanWalker_l205 = (state == hng64_raster_W_SearchLeftToExit);
-  assign when_SpanWalker_l206 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
-  assign when_SpanWalker_l207 = ($signed(pS) <= $signed(14'h0));
-  assign when_SpanWalker_l113_1 = ($signed(pS) < $signed(14'h0));
-  assign when_SpanWalker_l221 = (state == hng64_raster_W_SearchRightToExit);
-  assign when_SpanWalker_l222 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
-  assign when_SpanWalker_l223 = ($signed(14'h0) <= $signed(pE));
+  assign when_SpanWalker_l155 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
+  assign when_SpanWalker_l163 = (state == hng64_raster_W_RecoverLeft);
+  assign when_SpanWalker_l164 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
+  assign when_SpanWalker_l165 = (! recoverFoundInside);
+  assign when_SpanWalker_l169 = ($signed(pS) <= $signed(14'h0));
+  assign when_SpanWalker_l119 = ($signed(pS) < $signed(14'h0));
+  assign when_SpanWalker_l186 = ($signed(pS) <= $signed(14'h0));
+  assign when_SpanWalker_l195 = (state == hng64_raster_W_SearchRightToEnter);
+  assign when_SpanWalker_l196 = (((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2))) && ($signed(14'h0) <= $signed(pS)));
+  assign when_SpanWalker_l200 = ($signed(14'h0) <= $signed(pE));
+  assign when_SpanWalker_l211 = (state == hng64_raster_W_SearchLeftToExit);
+  assign when_SpanWalker_l212 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
+  assign when_SpanWalker_l213 = ($signed(pS) <= $signed(14'h0));
+  assign when_SpanWalker_l119_1 = ($signed(pS) < $signed(14'h0));
+  assign when_SpanWalker_l227 = (state == hng64_raster_W_SearchRightToExit);
+  assign when_SpanWalker_l228 = ((($signed(51'h0) <= $signed(probe_e_0)) && ($signed(51'h0) <= $signed(probe_e_1))) && ($signed(51'h0) <= $signed(probe_e_2)));
+  assign when_SpanWalker_l229 = ($signed(14'h0) <= $signed(pE));
   assign _zz_runR = ((($signed(51'h0) <= $signed(ahead_0_0)) && ($signed(51'h0) <= $signed(ahead_0_1))) && ($signed(51'h0) <= $signed(ahead_0_2)));
   assign _zz_runR_1 = 1'b0;
   assign _zz_runR_2 = ($signed(pE) < $signed(14'h3fff));
@@ -11156,21 +11159,21 @@ module hng64_raster_SpanWalker (
 
   assign jump = ((aReady && here) && (goRight ? runR : runL));
   assign remake = ((! aReady) && (! moved));
-  assign when_SpanWalker_l270 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_1 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_2 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_3 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_4 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_5 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_6 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_7 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_8 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_9 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_10 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l270_11 = ((jump || stepped) || remake);
-  assign when_SpanWalker_l274 = ((state == hng64_raster_W_EmitSpan) && ((! emitVisible) || io_o_ready));
-  assign when_SpanWalker_l279 = (state == hng64_raster_W_AdvanceRow);
-  assign when_SpanWalker_l280 = (($signed(lastRow) <= $signed(_zz_when_SpanWalker_l280)) && io_drained);
+  assign when_SpanWalker_l276 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_1 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_2 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_3 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_4 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_5 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_6 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_7 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_8 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_9 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_10 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l276_11 = ((jump || stepped) || remake);
+  assign when_SpanWalker_l280 = ((state == hng64_raster_W_EmitSpan) && ((! emitVisible) || io_o_ready));
+  assign when_SpanWalker_l285 = (state == hng64_raster_W_AdvanceRow);
+  assign when_SpanWalker_l286 = (lastRowReached && io_drained);
   assign _zz_rowGuess_x = (nextRowLeftBiased ? _zz__zz_rowGuess_x : nextRowBase_x);
   assign _zz_rowGuess_y = (nextRowLeftBiased ? _zz__zz_rowGuess_y : _zz__zz_rowGuess_y_1);
   assign _zz_rowGuess_e_0 = (nextRowLeftBiased ? _zz__zz_rowGuess_e_0 : _zz__zz_rowGuess_e_0_1);
@@ -11186,24 +11189,25 @@ module hng64_raster_SpanWalker (
       firstSpanPending <= 1'b0;
       recoverFoundInside <= 1'b0;
       aValid <= 1'b0;
+      lastRowReached <= 1'b0;
     end else begin
-      if(when_SpanWalker_l123) begin
+      if(when_SpanWalker_l129) begin
         firstSpanPending <= 1'b1;
         state <= hng64_raster_W_Decide;
       end
-      if(when_SpanWalker_l145) begin
-        if(when_SpanWalker_l149) begin
+      if(when_SpanWalker_l151) begin
+        if(when_SpanWalker_l155) begin
           state <= hng64_raster_W_SearchLeftToExit;
         end else begin
           state <= hng64_raster_W_SearchRightToEnter;
         end
       end
-      if(when_SpanWalker_l157) begin
-        if(when_SpanWalker_l158) begin
-          if(when_SpanWalker_l159) begin
+      if(when_SpanWalker_l163) begin
+        if(when_SpanWalker_l164) begin
+          if(when_SpanWalker_l165) begin
             recoverFoundInside <= 1'b1;
           end
-          if(when_SpanWalker_l163) begin
+          if(when_SpanWalker_l169) begin
             recoverFoundInside <= 1'b0;
             state <= hng64_raster_W_SearchRightToExit;
           end
@@ -11212,39 +11216,41 @@ module hng64_raster_SpanWalker (
             recoverFoundInside <= 1'b0;
             state <= hng64_raster_W_SearchRightToExit;
           end else begin
-            if(when_SpanWalker_l180) begin
+            if(when_SpanWalker_l186) begin
               state <= hng64_raster_W_SearchRightToEnter;
             end
           end
         end
       end
-      if(when_SpanWalker_l189) begin
-        if(when_SpanWalker_l190) begin
+      if(when_SpanWalker_l195) begin
+        if(when_SpanWalker_l196) begin
           state <= hng64_raster_W_SearchRightToExit;
         end else begin
-          if(when_SpanWalker_l194) begin
+          if(when_SpanWalker_l200) begin
             if(firstSpanPending) begin
               nextRowLeftBiased <= 1'b0;
+              lastRowReached <= ($signed(lastRow) <= $signed(_zz_lastRowReached));
               state <= hng64_raster_W_AdvanceRow;
             end else begin
               nextRowLeftBiased <= 1'b1;
+              lastRowReached <= ($signed(lastRow) <= $signed(_zz_lastRowReached_1));
               state <= hng64_raster_W_AdvanceRow;
             end
           end
         end
       end
-      if(when_SpanWalker_l205) begin
-        if(when_SpanWalker_l206) begin
-          if(when_SpanWalker_l207) begin
+      if(when_SpanWalker_l211) begin
+        if(when_SpanWalker_l212) begin
+          if(when_SpanWalker_l213) begin
             state <= hng64_raster_W_SearchRightToExit;
           end
         end else begin
           state <= hng64_raster_W_SearchRightToExit;
         end
       end
-      if(when_SpanWalker_l221) begin
-        if(when_SpanWalker_l222) begin
-          if(when_SpanWalker_l223) begin
+      if(when_SpanWalker_l227) begin
+        if(when_SpanWalker_l228) begin
+          if(when_SpanWalker_l229) begin
             state <= hng64_raster_W_EmitSpan;
           end
         end else begin
@@ -11258,13 +11264,14 @@ module hng64_raster_SpanWalker (
           aValid <= 1'b1;
         end
       end
-      if(when_SpanWalker_l274) begin
+      if(when_SpanWalker_l280) begin
         firstSpanPending <= 1'b0;
         nextRowLeftBiased <= 1'b1;
+        lastRowReached <= ($signed(lastRow) <= $signed(_zz_lastRowReached_2));
         state <= hng64_raster_W_AdvanceRow;
       end
-      if(when_SpanWalker_l279) begin
-        if(when_SpanWalker_l280) begin
+      if(when_SpanWalker_l285) begin
+        if(when_SpanWalker_l286) begin
           state <= hng64_raster_W_Idle;
           firstSpanPending <= 1'b0;
           recoverFoundInside <= 1'b0;
@@ -11277,7 +11284,7 @@ module hng64_raster_SpanWalker (
   end
 
   always @(posedge clk) begin
-    if(when_SpanWalker_l123) begin
+    if(when_SpanWalker_l129) begin
       bma_0 <= (_zz_bma_0 <<< 12);
       bma_1 <= (_zz_bma_1 <<< 12);
       bma_2 <= (_zz_bma_2 <<< 12);
@@ -11324,12 +11331,12 @@ module hng64_raster_SpanWalker (
       visibleEnd <= (($signed(io_i_payload_x1) < $signed(13'h0201)) ? io_i_payload_x1 : 13'h0201);
       lastRow <= (($signed(io_i_payload_y1) < $signed(13'h0200)) ? io_i_payload_y1 : 13'h0200);
     end
-    if(when_SpanWalker_l145) begin
+    if(when_SpanWalker_l151) begin
       pS <= _zz_pS;
       pE <= _zz_pE;
       bS <= _zz_pS;
       bE <= _zz_pE;
-      if(when_SpanWalker_l149) begin
+      if(when_SpanWalker_l155) begin
         bookmark_x <= probe_x;
         bookmark_y <= probe_y;
         bookmark_e_0 <= probe_e_0;
@@ -11337,9 +11344,9 @@ module hng64_raster_SpanWalker (
         bookmark_e_2 <= probe_e_2;
       end
     end
-    if(when_SpanWalker_l157) begin
-      if(when_SpanWalker_l158) begin
-        if(when_SpanWalker_l159) begin
+    if(when_SpanWalker_l163) begin
+      if(when_SpanWalker_l164) begin
+        if(when_SpanWalker_l165) begin
           bookmark_x <= probe_x;
           bookmark_y <= probe_y;
           bookmark_e_0 <= probe_e_0;
@@ -11348,8 +11355,8 @@ module hng64_raster_SpanWalker (
           bS <= pS;
           bE <= pE;
         end
-        if(when_SpanWalker_l163) begin
-          if(when_SpanWalker_l113) begin
+        if(when_SpanWalker_l169) begin
+          if(when_SpanWalker_l119) begin
             leftEdge_x <= ($signed(probe_x) + $signed(13'h0001));
             leftEdge_y <= probe_y;
             leftEdge_e_0 <= ($signed(probe_e_0) + $signed(_zz_leftEdge_e_0));
@@ -11397,7 +11404,7 @@ module hng64_raster_SpanWalker (
           pS <= bS;
           pE <= bE;
         end else begin
-          if(when_SpanWalker_l180) begin
+          if(when_SpanWalker_l186) begin
             probe_x <= bookmark_x;
             probe_y <= bookmark_y;
             probe_e_0 <= bookmark_e_0;
@@ -11419,8 +11426,8 @@ module hng64_raster_SpanWalker (
         end
       end
     end
-    if(when_SpanWalker_l189) begin
-      if(when_SpanWalker_l190) begin
+    if(when_SpanWalker_l195) begin
+      if(when_SpanWalker_l196) begin
         leftEdge_x <= probe_x;
         leftEdge_y <= probe_y;
         leftEdge_e_0 <= probe_e_0;
@@ -11434,7 +11441,7 @@ module hng64_raster_SpanWalker (
         bS <= pS;
         bE <= pE;
       end else begin
-        if(when_SpanWalker_l194) begin
+        if(when_SpanWalker_l200) begin
           if(firstSpanPending) begin
             nextRowBase_x <= rowGuess_x;
             nextRowBase_y <= rowGuess_y;
@@ -11461,10 +11468,10 @@ module hng64_raster_SpanWalker (
         end
       end
     end
-    if(when_SpanWalker_l205) begin
-      if(when_SpanWalker_l206) begin
-        if(when_SpanWalker_l207) begin
-          if(when_SpanWalker_l113_1) begin
+    if(when_SpanWalker_l211) begin
+      if(when_SpanWalker_l212) begin
+        if(when_SpanWalker_l213) begin
+          if(when_SpanWalker_l119_1) begin
             leftEdge_x <= ($signed(probe_x) + $signed(13'h0001));
             leftEdge_y <= probe_y;
             leftEdge_e_0 <= ($signed(probe_e_0) + $signed(_zz_leftEdge_e_0_4));
@@ -11510,9 +11517,9 @@ module hng64_raster_SpanWalker (
         pE <= bE;
       end
     end
-    if(when_SpanWalker_l221) begin
-      if(when_SpanWalker_l222) begin
-        if(when_SpanWalker_l223) begin
+    if(when_SpanWalker_l227) begin
+      if(when_SpanWalker_l228) begin
+        if(when_SpanWalker_l229) begin
           emitRight <= ($signed(visibleEnd) - $signed(13'h0001));
         end else begin
           if(aReady) begin
@@ -11537,40 +11544,40 @@ module hng64_raster_SpanWalker (
       pS <= (goRight ? _zz_pS_2 : _zz_pS_3);
       pE <= (goRight ? _zz_pE_2 : _zz_pE_3);
     end
-    if(when_SpanWalker_l270) begin
+    if(when_SpanWalker_l276) begin
       ahead_0_0 <= ($signed(_zz_ahead_0_0) + $signed(_zz_ahead_0_0_2));
     end
-    if(when_SpanWalker_l270_1) begin
+    if(when_SpanWalker_l276_1) begin
       ahead_0_1 <= ($signed(_zz_ahead_0_1) + $signed(_zz_ahead_0_1_2));
     end
-    if(when_SpanWalker_l270_2) begin
+    if(when_SpanWalker_l276_2) begin
       ahead_0_2 <= ($signed(_zz_ahead_0_2) + $signed(_zz_ahead_0_2_2));
     end
-    if(when_SpanWalker_l270_3) begin
+    if(when_SpanWalker_l276_3) begin
       ahead_1_0 <= ($signed(_zz_ahead_1_0) + $signed(_zz_ahead_1_0_2));
     end
-    if(when_SpanWalker_l270_4) begin
+    if(when_SpanWalker_l276_4) begin
       ahead_1_1 <= ($signed(_zz_ahead_1_1) + $signed(_zz_ahead_1_1_2));
     end
-    if(when_SpanWalker_l270_5) begin
+    if(when_SpanWalker_l276_5) begin
       ahead_1_2 <= ($signed(_zz_ahead_1_2) + $signed(_zz_ahead_1_2_2));
     end
-    if(when_SpanWalker_l270_6) begin
+    if(when_SpanWalker_l276_6) begin
       ahead_2_0 <= ($signed(_zz_ahead_2_0) + $signed(_zz_ahead_2_0_2));
     end
-    if(when_SpanWalker_l270_7) begin
+    if(when_SpanWalker_l276_7) begin
       ahead_2_1 <= ($signed(_zz_ahead_2_1) + $signed(_zz_ahead_2_1_2));
     end
-    if(when_SpanWalker_l270_8) begin
+    if(when_SpanWalker_l276_8) begin
       ahead_2_2 <= ($signed(_zz_ahead_2_2) + $signed(_zz_ahead_2_2_2));
     end
-    if(when_SpanWalker_l270_9) begin
+    if(when_SpanWalker_l276_9) begin
       ahead_3_0 <= ($signed(_zz_ahead_3_0) + $signed(_zz_ahead_3_0_2));
     end
-    if(when_SpanWalker_l270_10) begin
+    if(when_SpanWalker_l276_10) begin
       ahead_3_1 <= ($signed(_zz_ahead_3_1) + $signed(_zz_ahead_3_1_2));
     end
-    if(when_SpanWalker_l270_11) begin
+    if(when_SpanWalker_l276_11) begin
       ahead_3_2 <= ($signed(_zz_ahead_3_2) + $signed(_zz_ahead_3_2_2));
     end
     if(!moved) begin
@@ -11578,15 +11585,15 @@ module hng64_raster_SpanWalker (
         aRight <= goRight;
       end
     end
-    if(when_SpanWalker_l274) begin
+    if(when_SpanWalker_l280) begin
       nextRowBase_x <= leftEdge_x;
       nextRowBase_y <= leftEdge_y;
       nextRowBase_e_0 <= leftEdge_e_0;
       nextRowBase_e_1 <= leftEdge_e_1;
       nextRowBase_e_2 <= leftEdge_e_2;
     end
-    if(when_SpanWalker_l279) begin
-      if(!when_SpanWalker_l280) begin
+    if(when_SpanWalker_l285) begin
+      if(!when_SpanWalker_l286) begin
         rowGuess_x <= _zz_rowGuess_x;
         rowGuess_y <= _zz_rowGuess_y;
         rowGuess_e_0 <= _zz_rowGuess_e_0;

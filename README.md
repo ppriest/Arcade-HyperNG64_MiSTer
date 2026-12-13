@@ -83,8 +83,10 @@ Revision `HyperNG64`, fitted 03 Oct 2026:
 
 ## Installation
 
-`releases/` has a development build: `Arcade-HyperNG64_20261006.rbf` (`7bbc004`, fitter seed 1;
-every clock met but the SDRAM reads' capture, `docs/HACKS.md`).
+`releases/` has a development build: `Arcade-HyperNG64_20261212.rbf` (`71c19f2`, fitter seed 7;
+every clock met but the SDRAM reads' capture, `docs/HACKS.md`). Its `sys/` is the current
+Template_MiSTer and its span walker takes `lastRowReached` as a register, which closes `clk3d`
+(`docs/LESSONS_LEARNED.md`).
 
 * Copy the `.rbf` to `_Arcade/cores`, or build one with `python scripts/build_staged.py` and copy it
   there as `HyperNG64_<anything>.rbf` (`scripts/deploy.py` does this, with a `mister.env`)
@@ -167,9 +169,10 @@ Known issues:
 * **3D throughput**: the 3D is slower than the real board in heavy scenes (fatfurwa's intro,
   buriki's character intros, Beast Busters), so the game slows there; with Game speed at 100% those
   frames lose polygons instead. `docs/ROADMAP.md` has the measurements.
-* **Timing not closed** at full speed (clk2x 125 MHz, clk3d 100 MHz): the SDRAM data inputs' capture,
-  which no capture phase closes at CL2 and 125 MHz (`docs/HACKS.md`), and on some placements the
-  framework scaler's HDMI clock. The current build (seed 1) meets every clock but the SDRAM reads.
+* **Timing not closed** at full speed: the SDRAM data inputs' capture, which no capture phase closes
+  at CL2 and 125 MHz (`docs/HACKS.md`). Everything else meets: the 20261212 build (seed 7) has
+  `clk3d` +0.137 ns, `clk1x` +0.228 ns, `clk_vid` +0.34 ns and the HDMI scaler's clock +0.31 ns,
+  with only the 16 `SDRAM_DQ` capture paths into `dq_in` failing, at -1.94 ns.
 * **sams64** sometimes stops on "I/O INITIALIZE SEQUENCE 1 FAILED!!" after a while. Haven't seen this since sound hookup.
 
 `docs/ROADMAP.md` is the plan, `docs/HACKS.md` this core's approximations, `docs/MAME_KLUDGES.md`

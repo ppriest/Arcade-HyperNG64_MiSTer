@@ -1033,6 +1033,16 @@ dangerous.
 clk_sys = 14.318181 x 6 = 945/11 MHz and a 68EC020 wants 176/11 MHz: the enable rate is exactly
 176/945 and a Bresenham accumulator hits it. /5 is 7.4% fast, /6 is 10.5% slow.
 
+### [HyperNG64] Take a compare's operands into a register in the cycle that produces them, not in the cycle that consumes the result
+
+The span walker's `AdvanceRow` added `nextRowBase.y + 1` and compared it with `lastRow` on the same
+clock as the wide select that writes `pS`, and the pair plus the select missed `clk3d` by 0.134 ns
+(TNS -0.804) at seed 2. `nextRowBase` is written by `nextRow`, one or more clocks earlier, from the
+same expression's operands: computing `lastRowReached` there and testing the flag later removed the
+add and the compare (2.5 ns) from the path. The next worst path, the lookahead jump at 9.73 ns, is
+then the structural limit and the margin is thin (+0.003 to +0.145 ns over seeds): a fix that only
+moves a documented known issue is not licence to stop looking, but it is enough to stop adding to it.
+
 ### Do not rely on Quartus resolving an open-collector net the way ModelSim does
 
 `TG68K.vhd` drives `RESET <= '0' WHEN nResetOut='0' ELSE 'Z'` while the wrapper also drives it --

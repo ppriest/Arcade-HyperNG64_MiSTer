@@ -93,7 +93,12 @@ case class SpanWalker(c: RasterConfig, nLook: Int = 4) extends Component {
   val pS, pE, bS, bE = Reg(SInt(c.pixBits + 1 bits))
   val visibleEnd = Reg(SInt(c.pixBits bits))
   val lastRow = Reg(SInt(c.pixBits bits))
-  io.i.ready := state === W.AdvanceRow && nextRowBase.y + 1 >= lastRow && io.drained
+  // Whether the row being walked is the last: worked out where nextRowBase is taken, so AdvanceRow
+  // and io.i.ready test a register rather than add and compare there. From nextRowBase.y through
+  // the add, the compare and pS's select it missed clk3d by 0.134 ns (build_seed2 of the 20261212
+  // sys update).
+  val lastRowReached = RegInit(False)
+  io.i.ready := state === W.AdvanceRow && lastRowReached && io.drained
   val emitVisibleX = leftEdge.x <= emitRight && emitRight >= 0 && leftEdge.x < c.clipW
   val emitVisibleY = leftEdge.y >= 0 && leftEdge.y < c.clipH
   val emitVisible = emitVisibleX && emitVisibleY
@@ -106,6 +111,7 @@ case class SpanWalker(c: RasterConfig, nLook: Int = 4) extends Component {
   def nextRow(base: SpanWalker.Cursor, leftBiased: Boolean): Unit = {
     nextRowBase := base
     nextRowLeftBiased := Bool(leftBiased)
+    lastRowReached := base.y + 1 >= lastRow
     state := W.AdvanceRow
   }
 
@@ -277,7 +283,7 @@ case class SpanWalker(c: RasterConfig, nLook: Int = 4) extends Component {
   }
 
   when(state === W.AdvanceRow) {
-    when(nextRowBase.y + 1 >= lastRow && io.drained) {
+    when(lastRowReached && io.drained) {
       state := W.Idle
       firstSpanPending := False
       recoverFoundInside := False
